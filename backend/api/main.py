@@ -1,11 +1,13 @@
 """FastAPI application — REST API for Public Comment Intelligence dashboard."""
 
 from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from graph import init_schema, close_driver
 from api.routes import router
+from config import get_settings
+from graph import close_driver, init_schema
 
 
 @asynccontextmanager
@@ -26,7 +28,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Tighten in production
+    allow_origins=[o.strip() for o in get_settings().cors_origins.split(",") if o.strip()],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
