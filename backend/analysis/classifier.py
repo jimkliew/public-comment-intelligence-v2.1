@@ -8,10 +8,14 @@ import asyncio
 import json
 import re
 import uuid
+
 from openai import AsyncOpenAI
+
 from config import get_settings
 from graph import (
-    run_write, upsert_legal_citation, upsert_economic_claim,
+    run_write,
+    upsert_economic_claim,
+    upsert_legal_citation,
 )
 
 CLASSIFICATION_SYSTEM_PROMPT = """You are an AI-powered federal rulemaking analysis assistant for Public Comment Intelligence.

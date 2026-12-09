@@ -14,12 +14,12 @@ import json
 import time
 from pathlib import Path
 
-from graph import run_query
-from ingestion.orchestrator import ingest_docket
-from processing.embeddings import generate_embeddings
-from processing.dedup import run_dedup_pipeline
 from analysis.clustering import run_clustering
 from analysis.scoring import score_batch
+from graph import run_query
+from ingestion.orchestrator import ingest_docket
+from processing.dedup import run_dedup_pipeline
+from processing.embeddings import generate_embeddings
 
 
 async def run_full_pipeline(

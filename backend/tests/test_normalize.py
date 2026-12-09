@@ -3,14 +3,13 @@
 import pytest
 
 from processing.normalize import (
-    normalize_text,
-    normalize_for_hash,
-    compute_hash,
-    is_stub_comment,
     comment_word_count,
+    compute_hash,
     extract_commenter_info,
+    is_stub_comment,
+    normalize_for_hash,
+    normalize_text,
 )
-
 
 # ---------------------------------------------------------------------------
 # normalize_text

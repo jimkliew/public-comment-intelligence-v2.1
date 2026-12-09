@@ -2,6 +2,7 @@
 
 import numpy as np
 from sentence_transformers import SentenceTransformer
+
 from config import get_settings
 
 _model = None

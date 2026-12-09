@@ -25,8 +25,6 @@ async def search_nprms(
         "per_page": per_page,
         "page": page,
     }
-    for field in NPRM_FIELDS:
-        params["fields[]"] = params.get("fields[]", [])
     # httpx handles repeated keys via list values
     params["fields[]"] = NPRM_FIELDS
 

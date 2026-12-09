@@ -3,11 +3,14 @@ version: "3.9"
 services:
   neo4j:
     image: neo4j:5.26-community
+    security_opt:
+      - no-new-privileges:true
     ports:
       - "7474:7474"   # Browser
       - "7687:7687"   # Bolt
     environment:
-      NEO4J_AUTH: none
+      # Set NEO4J_AUTH=neo4j/<password> in your shell or a root .env file to enable auth
+      NEO4J_AUTH: ${NEO4J_AUTH:-none}
       NEO4J_PLUGINS: '["apoc"]'
       NEO4J_server_memory_heap_max__size: 1G
     volumes:
@@ -34,7 +37,7 @@ services:
         condition: service_healthy
     volumes:
       - ./backend:/app
-      - backend_cache:/root/.cache
+      - backend_cache:/home/app/.cache
 
   frontend:
     build:

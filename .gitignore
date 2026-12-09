@@ -4,6 +4,12 @@ __pycache__/
 .venv/
 backend/.venv/
 backend/.env
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
 backend/data/
 
 # Node
