@@ -1,7 +1,8 @@
 """Tests for duplicate detection and campaign clustering logic."""
 
+from unittest.mock import MagicMock, patch
+
 import numpy as np
-from unittest.mock import patch, MagicMock
 
 from processing.normalize import compute_hash
 

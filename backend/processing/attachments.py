@@ -9,7 +9,6 @@ import httpx
 import pdfplumber
 from docx import Document as DocxDocument
 
-
 SUPPORTED_FORMATS = {"pdf", "docx", "doc"}
 MAX_ATTACHMENT_SIZE = 2 * 1024 * 1024  # 2 MB — skip large PDFs, note them instead
 MAX_TEXT_LENGTH = 3_000  # First 3000 chars — enough for classification, fast extraction

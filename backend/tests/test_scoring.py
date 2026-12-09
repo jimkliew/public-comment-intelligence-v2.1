@@ -10,19 +10,18 @@ Tests cover:
 from unittest.mock import patch
 
 from analysis.scoring import (
-    WEIGHTS,
-    ERROR_MARGINS,
     CREDIBILITY_SCORE_MAP,
-    compute_legal_specificity,
-    compute_economic_evidence,
-    compute_regulatory_engagement,
-    compute_volume_signal,
-    compute_thematic_centrality,
-    compute_novelty,
-    compute_credibility,
+    ERROR_MARGINS,
+    WEIGHTS,
     compute_cis,
+    compute_credibility,
+    compute_economic_evidence,
+    compute_legal_specificity,
+    compute_novelty,
+    compute_regulatory_engagement,
+    compute_thematic_centrality,
+    compute_volume_signal,
 )
-
 
 # ---------------------------------------------------------------------------
 # Weight invariants

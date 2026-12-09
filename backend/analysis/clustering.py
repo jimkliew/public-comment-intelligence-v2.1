@@ -6,11 +6,11 @@ and identifies novel/outlier arguments.
 
 import numpy as np
 from bertopic import BERTopic
-from umap import UMAP
 from hdbscan import HDBSCAN
 from sklearn.feature_extraction.text import CountVectorizer
+from umap import UMAP
 
-from graph import upsert_theme, link_comment_theme, run_write
+from graph import link_comment_theme, run_write, upsert_theme
 
 
 def build_topic_model(n_comments: int) -> BERTopic:

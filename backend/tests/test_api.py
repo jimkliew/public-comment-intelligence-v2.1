@@ -3,8 +3,9 @@
 Mocks the Neo4j graph layer so tests run without a database.
 """
 
+from unittest.mock import MagicMock, patch
+
 import pytest
-from unittest.mock import patch, MagicMock
 from fastapi.testclient import TestClient
 
 

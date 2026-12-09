@@ -6,10 +6,12 @@ Each comment gets:
 - credibility_score: 1-10 (10 = expert with data/citations, 1 = vague opinion)
 """
 
+import asyncio
 import json
 import re
-import asyncio
+
 from openai import AsyncOpenAI
+
 from config import get_settings
 from graph import run_query, run_write
 

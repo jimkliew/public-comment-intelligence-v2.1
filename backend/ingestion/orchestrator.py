@@ -9,23 +9,36 @@ Key design:
 import asyncio
 import hashlib
 import uuid
+
 import httpx
 from tqdm import tqdm
 
-from ingestion.regulations_gov import (
-    get_docket, get_comment_object_id, fetch_comments, get_documents_for_docket,
-    fetch_comments_by_docket,
+from config import get_settings
+from graph import (
+    init_schema,
+    run_query,
+    run_write,
+    upsert_agency,
+    upsert_comment,
+    upsert_commenter,
+    upsert_docket,
+    upsert_document,
 )
-from processing.normalize import (
-    normalize_text, compute_hash, extract_commenter_info,
-    is_stub_comment, comment_word_count,
+from ingestion.regulations_gov import (
+    fetch_comments,
+    fetch_comments_by_docket,
+    get_comment_object_id,
+    get_docket,
+    get_documents_for_docket,
 )
 from processing.attachments import fetch_attachment_text
-from graph import (
-    init_schema, upsert_agency, upsert_docket, upsert_document,
-    upsert_comment, upsert_commenter, run_write, run_query,
+from processing.normalize import (
+    comment_word_count,
+    compute_hash,
+    extract_commenter_info,
+    is_stub_comment,
+    normalize_text,
 )
-from config import get_settings
 
 
 def _headers():

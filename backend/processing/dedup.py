@@ -8,15 +8,18 @@ Pipeline:
 
 import uuid
 
-import numpy as np
 import networkx as nx
+import numpy as np
 from sklearn.metrics.pairwise import cosine_similarity as sklearn_cosine
 from tqdm import tqdm
 
 from config import get_settings
 from graph import (
-    run_query, run_write, link_duplicate,
-    upsert_campaign, link_comment_campaign,
+    link_comment_campaign,
+    link_duplicate,
+    run_query,
+    run_write,
+    upsert_campaign,
 )
 
 

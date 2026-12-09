@@ -5,20 +5,21 @@ Skips ingestion/clustering — runs ONLY on what's already loaded.
 Uses parallel async for speed.
 """
 
-import sys
-import os
 import asyncio
+import os
+import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "backend"))
 
 from dotenv import load_dotenv
+
 load_dotenv(os.path.join(os.path.dirname(__file__), "backend", ".env"))
 
 
 async def main():
-    from graph import run_query
     from analysis.classifier import classify_batch_async
     from analysis.scoring import score_batch
+    from graph import run_query
 
     docket_id = sys.argv[1] if len(sys.argv) > 1 else "EPA-HQ-OW-2022-0114"
 
@@ -53,7 +54,7 @@ async def main():
     classifications = await classify_batch_async(comments, rule_title=rule_title, concurrency=8)
 
     # Score all classified comments
-    print(f"\n=== SCORING ===")
+    print("\n=== SCORING ===")
     scored_comments = run_query("""
         MATCH (c:Comment)
         WHERE c.primary_label IS NOT NULL AND c.impact_score IS NULL
@@ -72,7 +73,7 @@ async def main():
         )
 
     # Regenerate executive summary
-    print(f"\n=== EXECUTIVE SUMMARY ===")
+    print("\n=== EXECUTIVE SUMMARY ===")
     try:
         from analysis.summarizer import generate_executive_summary
         generate_executive_summary(docket_id)
@@ -82,7 +83,7 @@ async def main():
     # Final counts
     total = run_query("MATCH (c:Comment) WHERE c.primary_label IS NOT NULL RETURN count(c) AS n")
     scored = run_query("MATCH (c:Comment) WHERE c.impact_score IS NOT NULL RETURN count(c) AS n")
-    print(f"\n=== DONE ===")
+    print("\n=== DONE ===")
     print(f"Total classified: {total[0]['n']}")
     print(f"Total scored: {scored[0]['n']}")
 

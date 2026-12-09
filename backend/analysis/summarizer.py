@@ -8,9 +8,9 @@ Generates a plain-English summary of:
 """
 
 from openai import OpenAI
+
 from config import get_settings
 from graph import run_query, run_write
-
 
 SUMMARY_SYSTEM = """You are an expert federal regulatory analyst writing an executive briefing for senior Fed officials.
 

@@ -1,6 +1,7 @@
 """API routes — Cypher queries powering the executive dashboard."""
 
 from fastapi import APIRouter, Query
+
 from graph import run_query
 
 router = APIRouter()

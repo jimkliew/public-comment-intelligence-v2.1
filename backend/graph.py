@@ -1,6 +1,7 @@
 """Neo4j graph database layer — schema setup, connection, and CRUD helpers."""
 
 from neo4j import GraphDatabase
+
 from config import get_settings
 
 _driver = None

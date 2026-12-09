@@ -8,14 +8,15 @@ Usage:
     python run_pipeline.py --eval                              # Run eval only
 """
 
-import sys
-import os
 import asyncio
+import os
+import sys
 
 # Add backend to path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "backend"))
 
 from dotenv import load_dotenv
+
 load_dotenv(os.path.join(os.path.dirname(__file__), "backend", ".env"))
 
 
@@ -31,7 +32,7 @@ def main():
     max_comments = int(sys.argv[2]) if len(sys.argv) > 2 else 2000
     classify_limit = int(sys.argv[3]) if len(sys.argv) > 3 else 0  # 0 = classify ALL
 
-    print(f"Public Comment Intelligence v2.1 — Full Pipeline")
+    print("Public Comment Intelligence v2.1 — Full Pipeline")
     print(f"  Docket: {docket}")
     print(f"  Max comments: {max_comments}")
     print(f"  Classify limit: {'ALL' if classify_limit == 0 else classify_limit}")
